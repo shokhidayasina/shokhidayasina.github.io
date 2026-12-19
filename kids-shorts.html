@@ -2,69 +2,142 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kids Shorts — Classics, 90s, Modern & Preschool Cartoons</title>
 <meta name="description" content="Kids Shorts on shokhidayasina.github.io: 50 free cartoon videos for kids in a Shorts-style scroll — Classics, 90s and 2000s, Modern and Preschool cartoons, played in YouTube's official player.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://shokhidayasina.github.io/kids-shorts.html">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#000;color:#fff;overflow:hidden}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:8px;align-items:center;padding:12px 14px;background:linear-gradient(rgba(0,0,0,.75),transparent);flex-wrap:wrap}
-header b{font-size:18px}header a{color:#fff}
-.btn{border:0;border-radius:20px;padding:9px 14px;font-weight:700;cursor:pointer;background:#fff;color:#111}
-.btn.red{background:#fe2c55;color:#fff}.btn.active{background:#ffd93d;color:#111}
-#chips{position:fixed;top:58px;left:0;right:0;z-index:19;display:flex;gap:8px;overflow-x:auto;padding:6px 14px;background:rgba(0,0,0,.45)}
-.chip{white-space:nowrap;border:0;border-radius:20px;padding:7px 13px;background:rgba(255,255,255,.9);font-weight:700;cursor:pointer}
-.chip.active{background:#ffd93d}
-#feed{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#0f0f0f;color:#fff;overflow:hidden}
+body::before{content:"";position:fixed;inset:-40px;background:radial-gradient(600px 400px at 20% 20%,rgba(255,0,51,.25),transparent 60%),radial-gradient(600px 500px at 85% 80%,rgba(102,126,234,.28),transparent 60%),#0f0f0f;filter:blur(10px);z-index:0}
+#app{position:relative;z-index:1;width:min(430px,100vw);height:100dvh;margin:0 auto;background:#000;box-shadow:0 0 60px rgba(0,0,0,.8);overflow:hidden}
+@media(min-width:700px){#app{height:min(100dvh,932px);margin-top:max(0px,calc((100dvh - 932px)/2));border-radius:18px}}
+/* top bar */
+header{position:absolute;top:0;left:0;right:0;z-index:30;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;background:linear-gradient(rgba(0,0,0,.65),transparent);pointer-events:none}
+header>*{pointer-events:auto}
+.topRow{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:7px;font-size:21px;font-weight:800;letter-spacing:-.5px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.logoMark{width:26px;height:34px;border-radius:7px;background:#ff0033;display:grid;place-items:center;box-shadow:0 2px 10px rgba(255,0,51,.5)}
+.logoMark::after{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.logo small{font-size:11px;font-weight:600;opacity:.85;letter-spacing:0}
+.spacer{flex:1}
+.iconBtn{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.iconBtn:active{background:rgba(255,255,255,.2)}
+#searchRow{display:none;margin-top:8px}
+#searchRow.open{display:block}
+#searchInput{width:100%;padding:11px 16px;border:0;border-radius:22px;background:rgba(255,255,255,.95);color:#111;font-size:15px;outline:none}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:0;border-radius:9px;padding:7px 13px;background:rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+.chip.active{background:#fff;color:#0f0f0f}
+#progress{position:absolute;top:0;left:0;height:3px;background:#ff0033;z-index:40;width:0;transition:width .25s}
+/* feed */
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
 #feed::-webkit-scrollbar{display:none}
-.slide{height:100vh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;padding:100px 16px 60px}
-.slide iframe{width:360px;height:640px;max-width:94vw;max-height:72vh;border:0;border-radius:18px;background:#111}
-.kidCard{max-width:520px;width:100%;text-align:center;background:rgba(255,255,255,.96);color:#111;border-radius:28px;padding:26px 22px}
-.kidCard p{line-height:1.5;color:#333}
-.info{position:absolute;left:16px;right:90px;bottom:24px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.info b{display:block;font-size:17px}.info small{opacity:.9}
-.actions{position:absolute;right:14px;bottom:150px;display:flex;flex-direction:column;gap:16px;align-items:center}
-.act{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:50%;width:54px;height:54px;font-size:22px;cursor:pointer}
-.act span{display:block;font-size:11px;font-weight:700;margin-top:2px}
-.hint{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(0,0,0,.6);padding:8px 14px;border-radius:20px;font-size:13px;white-space:nowrap}
+.slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;background:#000}
+.slide .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.55) saturate(1.2);transform:scale(1.15)}
+.slide iframe,.slide .poster{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slide iframe{background:#000}
+.poster{background-size:cover;background-position:center;cursor:pointer;border:0;padding:0}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.playBadge{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:2}
+.playBadge::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.shade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none;z-index:3}
+/* caption bottom-left */
+.info{position:absolute;left:14px;right:86px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:5;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.channel{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;border:2px solid rgba(255,255,255,.85);flex:none}
+.channel b{font-size:15px}
+.groupTag{font-size:11px;font-weight:700;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:7px;backdrop-filter:blur(4px)}
+.info .title{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ticker{margin-top:8px;font-size:13px;opacity:.92;display:flex;gap:7px;align-items:center;white-space:nowrap;overflow:hidden}
+.ticker .note{display:inline-block;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* right action rail */
+.actions{position:absolute;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;gap:18px;align-items:center}
+.actWrap{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#fff;cursor:pointer;padding:0;font-family:inherit}
+.act{width:50px;height:50px;border-radius:50%;background:rgba(39,39,39,.72);display:grid;place-items:center;font-size:23px;backdrop-filter:blur(6px);transition:transform .12s,background .12s}
+.actWrap:active .act{transform:scale(.88)}
+.actWrap small{font-size:12px;font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+.actWrap.liked .act{background:#ff0033}
+.actWrap.saved .act{background:#ffd93d;color:#111}
+a.actWrap{text-decoration:none}
+/* bottom nav */
+nav{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;align-items:flex-end;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 45%)}
+nav button,nav a{background:none;border:0;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;opacity:.85;min-width:56px}
+nav .nIcon{font-size:22px;line-height:1}
+nav .active{opacity:1}
+nav .plus{width:42px;height:30px;border:2px solid #fff;border-radius:9px;display:grid;place-items:center;font-size:20px;font-weight:400}
+#counter{position:absolute;right:14px;top:calc(64px + env(safe-area-inset-top));z-index:25;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
+/* intro slide */
+.introSlide{background:linear-gradient(160deg,#ff5f6d,#667eea 70%);display:flex;align-items:center;justify-content:center;padding:120px 22px 100px;text-align:center}
+.kidCard{background:rgba(255,255,255,.96);color:#111;border-radius:26px;padding:26px 22px;max-width:360px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.kidCard p{line-height:1.5;color:#333;font-size:14px}
+.kidCard .big{font-size:72px}
+.swipeHint{margin-top:14px;font-weight:800;color:#ff0033;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.empty{height:100%;display:grid;place-items:center;text-align:center;padding:30px;color:#ddd}
+/* sheets & modal */
 #addBox{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;display:none;place-items:center;padding:16px}
 #addBox.open{display:grid}
-.box{background:#fff;color:#111;border-radius:20px;padding:22px;max-width:480px;width:100%}
-.box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:10px 0}
-#comments{position:fixed;left:0;right:0;bottom:0;height:62vh;background:#fff;color:#111;border-radius:22px 22px 0 0;z-index:60;display:none;flex-direction:column;padding:16px}
+.box{background:#fff;color:#111;border-radius:20px;padding:22px;max-width:460px;width:100%}
+.box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:10px 0;font-size:14px}
+.btn{border:0;border-radius:20px;padding:10px 16px;font-weight:700;cursor:pointer;background:#f1f1f1;color:#111;font-family:inherit}
+.btn.red{background:#ff0033;color:#fff}
+#comments{position:absolute;left:0;right:0;bottom:0;height:64%;background:#fff;color:#111;border-radius:18px 18px 0 0;z-index:60;display:none;flex-direction:column;padding:10px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
 #comments.open{display:flex}
+.handle{width:44px;height:5px;border-radius:3px;background:#ddd;margin:0 auto 10px}
 .comment{border-bottom:1px solid #eee;padding:10px 0}.comment b{font-size:14px}.comment small{color:#888;margin-left:6px}.comment p{margin:4px 0 0}
-.cInput{display:flex;gap:8px;margin-top:10px}.cInput input{flex:1;padding:12px;border:1px solid #ddd;border-radius:22px}
-.close{float:right;border:0;background:#eee;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px}
+.cInput{display:flex;gap:8px;margin-top:10px}.cInput input{flex:1;padding:12px;border:1px solid #ddd;border-radius:22px;font-size:14px}
+.close{border:0;background:#eee;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px;flex:none}
+#toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:rgba(255,255,255,.95);color:#111;font-weight:700;font-size:14px;padding:10px 18px;border-radius:22px;z-index:70;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
+<div id="app">
+<div id="progress"></div>
 <header>
-<b>🎬 Kids Shorts</b>
-<a href="tiktok.html"><button class="btn">← Kids Learning</button></a>
-<button class="btn red" onclick="document.getElementById('addBox').classList.add('open')">＋ Add a video</button>
+  <div class="topRow">
+    <div class="logo"><span class="logoMark"></span><span>Kids Shorts<br><small>Classics • 90s • Modern • Preschool</small></span></div>
+    <div class="spacer"></div>
+    <button class="iconBtn" aria-label="Search" onclick="toggleSearch()">🔍</button>
+    <button class="iconBtn" aria-label="Add a video" onclick="document.getElementById('addBox').classList.add('open')">＋</button>
+  </div>
+  <div id="searchRow"><input id="searchInput" placeholder="Search shows and videos…" oninput="query=this.value;render(false)"></div>
+  <div id="chips"></div>
 </header>
-<div id="chips"></div>
+<div id="counter"></div>
 <div id="feed"></div>
-<div class="hint">⬆ Swipe / scroll for the next short • Tap a group at the top • Videos play in YouTube's official player</div>
+<nav>
+  <a href="index.html"><span class="nIcon">⌂</span>Home</a>
+  <button class="active" onclick="goTop()"><span class="nIcon">⚡</span>Shorts</button>
+  <button onclick="document.getElementById('addBox').classList.add('open')"><span class="plus">＋</span>Add</button>
+  <button onclick="cat='Saved';renderChips();render()"><span class="nIcon">🔖</span>Saved</button>
+  <a href="tiktok.html"><span class="nIcon">🎓</span>Learning</a>
+</nav>
+<div id="toast"></div>
+
+<div id="comments">
+<div class="handle"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0" id="commentTitle">Comments</h3><button class="close" onclick="closeComments()">×</button></div>
+<div id="commentList" style="flex:1;overflow:auto"></div>
+<div class="cInput"><input id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')postComment()"><button class="btn red" onclick="postComment()">Post</button></div>
+</div>
+</div>
 
 <div id="addBox"><div class="box">
-<button class="close" onclick="document.getElementById('addBox').classList.remove('open')">×</button>
+<button class="close" style="float:right" onclick="document.getElementById('addBox').classList.remove('open')">×</button>
 <h2>Add any kids video</h2>
 <p style="color:#555;line-height:1.5">Paste a YouTube link for any other part / episode — for example from the official Blippi, Peppa Pig, or Teletubbies channels. It will be added to the top of this Shorts feed using YouTube's official player. Videos are not copied or downloaded into this site.</p>
 <input id="ytUrl" placeholder="https://www.youtube.com/watch?v=...  or  https://youtu.be/...  or  .../shorts/...">
 <button class="btn red" onclick="addVideo()">Add to Shorts →</button>
 </div></div>
 
-<div id="comments">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">💬 Comments</h3><button class="close" onclick="closeComments()">×</button></div>
-<div id="commentList" style="flex:1;overflow:auto"></div>
-<div class="cInput"><input id="commentInput" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')postComment()"><button class="btn red" onclick="postComment()">Post</button></div>
-</div>
-
 <script>
-const cats=["All","Classics","90s & 2000s","Modern","Preschool"];
+const cats=["All","Classics","90s & 2000s","Modern","Preschool","Saved"];
 const shorts=[
  {id:"rbIXuhcbm90",show:"Tom and Jerry",group:"Classics",title:"FULL EPISODE: Colorful Chase | Tom and Jerry"},
  {id:"mXhj7pVJjcU",show:"Tom and Jerry",group:"Classics",title:"Tom and Jerry | Mega Episode: Golden Era Vol. 7"},
@@ -117,22 +190,90 @@ const shorts=[
  {id:"-MXd3dwEJUI",show:"PAW Patrol",group:"Preschool",title:"Alex Joins the PAW Patrol! - 101A - Full Episode"},
  {id:"UIHiHuTFqNw",show:"Bob the Builder",group:"Preschool",title:"Every Episode Of Classic Bob The Builder (Compilation)"},
 ];
-let cat="All", myVideos=[], comments={}, currentCommentId=null;
+let cat="All", query="", myVideos=[], comments={}, likes={}, saved={}, currentCommentId=null, observer=null;
 try{myVideos=JSON.parse(localStorage.getItem("kids_shorts_my")||"[]")}catch(e){}
 try{comments=JSON.parse(localStorage.getItem("kids_shorts_comments")||"{}")}catch(e){}
+try{likes=JSON.parse(localStorage.getItem("kids_shorts_likes")||"{}")}catch(e){}
+try{saved=JSON.parse(localStorage.getItem("kids_shorts_saved")||"{}")}catch(e){}
+const colors=["#ff0033","#667eea","#00a86b","#f59e0b","#8b5cf6","#ec4899","#0891b2","#65a30d"];
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function colorFor(name){let h=0;for(let ch of String(name))h=(h*31+ch.charCodeAt(0))>>>0;return colors[h%colors.length]}
 function commentCount(id){return (comments[id]||[]).length}
 function commentHTML(id){let l=comments[id]||[];if(!l.length)return "<p style='color:#888'>No comments yet. Be the first! 💬</p>";return l.map(c=>`<div class="comment"><b>${esc(c.name)}</b><small>${esc(c.time)}</small><p>${esc(c.text)}</p></div>`).join("")}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
+function toggleSearch(){let r=document.getElementById("searchRow");r.classList.toggle("open");if(r.classList.contains("open"))document.getElementById("searchInput").focus();else{query="";document.getElementById("searchInput").value="";render(false)}}
 function renderChips(){document.getElementById("chips").innerHTML=cats.map(c=>`<button class="chip ${c===cat?'active':''}" onclick="cat='${c}';renderChips();render()">${c}</button>`).join("")}
-function render(){
-  let list=[...myVideos,...shorts].filter(v=>cat==="All"||v.group===cat);
-  let intro=`<div class="slide" style="background:linear-gradient(135deg,#ff9a9e,#667eea)"><div class="kidCard"><div style="font-size:80px">🍼</div><h2>Kids Shorts</h2><p>Scroll up and down for short-style videos: Classics, 90s & 2000s, Modern, and Preschool cartoons, played in YouTube's official player. These shows belong to their creators — they are not copied into this site, and this site is not affiliated with them.</p><p style="font-size:14px">Note: The Flintstones, The Jetsons, and Codename: Kids Next Door are not in the starter list — no clearly official YouTube video was found for them, so no guessed link was added. Tap Add a video if you find an official one.</p><p><b>${shorts.length} starter videos</b> • Tap ＋ Add a video to add any other part you find on the official channels.</p></div></div>`;
-  document.getElementById("feed").innerHTML=intro+list.map(v=>`<div class="slide"><iframe src="https://www.youtube.com/embed/${v.id}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe><div class="info"><b>${esc(v.title)}</b><small>${esc(v.show)} • ${esc(v.group||"")} • Watch on YouTube ↗</small></div><div class="actions"><button class="act" onclick="this.style.background='#fe2c55'">❤️<span>Like</span></button><button class="act" onclick="openComments('${v.id}')">💬<span>${commentCount(v.id)}</span></button><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><button class="act">↗<span>YouTube</span></button></a></div></div>`).join("");
-  document.getElementById("feed").scrollTop=0;
+function currentList(){
+  let list=[...myVideos,...shorts];
+  if(cat==="Saved")list=list.filter(v=>saved[v.id]);
+  else if(cat!=="All")list=list.filter(v=>v.group===cat);
+  let q=query.trim().toLowerCase();
+  if(q)list=list.filter(v=>(v.title+" "+v.show+" "+(v.group||"")).toLowerCase().includes(q));
+  return list;
 }
-function openComments(id){currentCommentId=id;document.getElementById("commentList").innerHTML=commentHTML(id);document.getElementById("comments").classList.add("open")}
+function render(reset=true){
+  let list=currentList();
+  let intro=`<div class="slide introSlide" data-intro="1"><div class="kidCard"><div class="big">🍼</div><h2>Kids Shorts</h2><p>Swipe up for short-style videos: Classics, 90s &amp; 2000s, Modern, and Preschool cartoons, played in YouTube's official player. These shows belong to their creators — they are not copied into this site, and this site is not affiliated with YouTube or them.</p><p style="font-size:13px">Note: The Flintstones, The Jetsons, and Codename: Kids Next Door are not in the starter list — no clearly official YouTube video was found for them, so no guessed link was added. Tap ＋ Add if you find an official one.</p><p><b>${shorts.length} starter videos</b></p><div class="swipeHint">⬆ Swipe up to start</div></div></div>`;
+  let body=list.length?list.map((v,i)=>`
+  <div class="slide" data-id="${v.id}" data-index="${i}">
+    <div class="bg" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"></div>
+    <button class="poster" aria-label="Play ${esc(v.title)}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" onclick="playSlide(this.parentElement)"><span class="playBadge"></span></button>
+    <div class="shade"></div>
+    <div class="info">
+      <div class="channel"><span class="avatar" style="background:${colorFor(v.show)}">${esc((v.show||"K").trim()[0]||"K")}</span><b>@${esc(v.show)}</b>${v.group?`<span class="groupTag">${esc(v.group)}</span>`:""}</div>
+      <div class="title">${esc(v.title)}</div>
+      <div class="ticker"><span class="note">♪</span><span>${esc(v.show)}${v.group?" • "+esc(v.group):""} • Watch in YouTube's official player</span></div>
+    </div>
+    <div class="actions">
+      <button class="actWrap ${likes[v.id]?'liked':''}" onclick="toggleLike('${v.id}',this)"><span class="act">👍</span><small>${likes[v.id]?"Liked":"Like"}</small></button>
+      <button class="actWrap" onclick="openComments('${v.id}')"><span class="act">💬</span><small>${commentCount(v.id)||"Comments"}</small></button>
+      <button class="actWrap ${saved[v.id]?'saved':''}" onclick="toggleSave('${v.id}',this)"><span class="act">🔖</span><small>${saved[v.id]?"Saved":"Save"}</small></button>
+      <button class="actWrap" onclick="shareVideo('${v.id}')"><span class="act">↪</span><small>Share</small></button>
+      <a class="actWrap" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><span class="act">▶</span><small>YouTube</small></a>
+    </div>
+  </div>`).join(""):`<div class="slide"><div class="empty"><div><div style="font-size:56px">🔍</div><h3>No videos here yet</h3><p>${cat==="Saved"?"Tap 🔖 Save on a video and it will show up here.":"Try a different search or group."}</p></div></div></div>`;
+  let feed=document.getElementById("feed");
+  feed.innerHTML=intro+body;
+  if(reset)feed.scrollTop=0;
+  updateCounter(list.length,0);
+  watchSlides(list.length);
+}
+function playSlide(slide){
+  if(!slide||slide.querySelector("iframe"))return;
+  let id=slide.dataset.id;if(!id)return;
+  let f=document.createElement("iframe");
+  f.src=`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+  f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  f.allowFullscreen=true;f.title="YouTube video player";
+  let poster=slide.querySelector(".poster");if(poster)poster.replaceWith(f);else slide.appendChild(f);
+}
+function stopSlide(slide){let f=slide.querySelector("iframe");if(f){let id=slide.dataset.id;let p=document.createElement("button");p.className="poster";p.style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;p.innerHTML='<span class="playBadge"></span>';p.onclick=()=>playSlide(slide);f.replaceWith(p)}}
+function updateCounter(total,index){
+  document.getElementById("counter").textContent=total?`${Math.min(index+1,total)} / ${total}`:"";
+  document.getElementById("progress").style.width=total?((index+1)/total*100)+"%":"0";
+}
+function watchSlides(total){
+  if(observer)observer.disconnect();
+  observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting&&e.intersectionRatio>0.6){
+        if(e.target.dataset.intro){updateCounter(total,0)}
+        else{updateCounter(total,Number(e.target.dataset.index||0));playSlide(e.target)}
+      }else if(!e.isIntersecting){stopSlide(e.target)}
+    });
+  },{root:document.getElementById("feed"),threshold:[0,0.6]});
+  document.querySelectorAll("#feed .slide").forEach(s=>observer.observe(s));
+}
+function toggleLike(id,btn){likes[id]=!likes[id];if(!likes[id])delete likes[id];localStorage.setItem("kids_shorts_likes",JSON.stringify(likes));btn.classList.toggle("liked",!!likes[id]);btn.querySelector("small").textContent=likes[id]?"Liked":"Like";if(likes[id])toast("❤️ Liked")}
+function toggleSave(id,btn){saved[id]=!saved[id];if(!saved[id])delete saved[id];localStorage.setItem("kids_shorts_saved",JSON.stringify(saved));btn.classList.toggle("saved",!!saved[id]);btn.querySelector("small").textContent=saved[id]?"Saved":"Save";toast(saved[id]?"🔖 Saved to your Saved tab":"Removed from Saved")}
+async function shareVideo(id){
+  let url="https://www.youtube.com/watch?v="+id;
+  try{if(navigator.share){await navigator.share({title:"Kids Shorts video",url});return}}catch(e){if(e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(url);toast("🔗 Link copied")}catch(e){prompt("Copy this link:",url)}
+}
+function openComments(id){currentCommentId=id;document.getElementById("commentTitle").textContent="Comments • "+commentCount(id);document.getElementById("commentList").innerHTML=commentHTML(id);document.getElementById("comments").classList.add("open")}
 function closeComments(){document.getElementById("comments").classList.remove("open");currentCommentId=null}
-function postComment(){let t=document.getElementById("commentInput").value.trim();if(!t||!currentCommentId)return;if(!comments[currentCommentId])comments[currentCommentId]=[];comments[currentCommentId].push({name:"You",text:t,time:new Date().toLocaleString()});localStorage.setItem("kids_shorts_comments",JSON.stringify(comments));document.getElementById("commentInput").value="";document.getElementById("commentList").innerHTML=commentHTML(currentCommentId)}
+function postComment(){let t=document.getElementById("commentInput").value.trim();if(!t||!currentCommentId)return;if(!comments[currentCommentId])comments[currentCommentId]=[];comments[currentCommentId].push({name:"You",text:t,time:new Date().toLocaleString()});localStorage.setItem("kids_shorts_comments",JSON.stringify(comments));document.getElementById("commentInput").value="";document.getElementById("commentList").innerHTML=commentHTML(currentCommentId);document.getElementById("commentTitle").textContent="Comments • "+commentCount(currentCommentId)}
 function addVideo(){
   let url=document.getElementById("ytUrl").value.trim();
   let m=url.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
@@ -140,9 +281,12 @@ function addVideo(){
   myVideos.unshift({id:m[1],show:"My video",title:"YouTube video you added"});
   localStorage.setItem("kids_shorts_my",JSON.stringify(myVideos));
   document.getElementById("addBox").classList.remove("open");document.getElementById("ytUrl").value="";
-  cat="All";renderChips();render();
+  cat="All";query="";renderChips();render();
+  document.getElementById("feed").scrollBy({top:window.innerHeight,behavior:"smooth"});
+  toast("✅ Added to your Shorts");
 }
-document.addEventListener("keydown",e=>{let f=document.getElementById("feed");if(e.key==="ArrowDown")f.scrollBy({top:window.innerHeight,behavior:"smooth"});if(e.key==="ArrowUp")f.scrollBy({top:-window.innerHeight,behavior:"smooth"})});
+function goTop(){cat="All";query="";document.getElementById("searchInput").value="";renderChips();render()}
+document.addEventListener("keydown",e=>{let f=document.getElementById("feed");if(e.key==="ArrowDown")f.scrollBy({top:f.clientHeight,behavior:"smooth"});if(e.key==="ArrowUp")f.scrollBy({top:-f.clientHeight,behavior:"smooth"});if(e.key==="Escape"){closeComments();document.getElementById("addBox").classList.remove("open")}});
 renderChips();render();
 </script>
 </body>
